@@ -74,7 +74,6 @@ modern_style = """
         background: rgba(255, 255, 255, 0.03) !important;
         border-radius: 8px !important;
         border: 1px solid var(--glass-border) !important;
-        color: white !important;
     }
 
     .stTextInput input:focus {
@@ -102,7 +101,7 @@ modern_style = """
         border-radius: 8px 8px 0 0;
         gap: 1px;
         padding-top: 10px;
-        color: white;
+        color: inherit !important;
     }
 
     .stTabs [aria-selected="true"] {
@@ -486,19 +485,19 @@ def display_order_history(user_id, key_prefix="default"):
 # Standard Table Configuration
 def get_standard_config():
     return {
-        "Select": st.column_config.CheckboxColumn("Select", default=False, width=None),
-        "S.No": st.column_config.TextColumn("S.No", width=None, disabled=True),
-        "Part Number": st.column_config.TextColumn("Part Number", width=None, disabled=True),
-        "Description": st.column_config.TextColumn("Description", width=None, disabled=True),
-        "Price": st.column_config.NumberColumn("Price", format="%.2f", width=None, disabled=True),
-        "Available_Qty": st.column_config.NumberColumn("Available Qty", width=None, disabled=True, format="%d"),
-        "Requested_Qty": st.column_config.NumberColumn("Required Qty", width=None, min_value=0, format="%d"),
-        "Allocated_Qty": st.column_config.NumberColumn("Allocated Qty", width=None, disabled=True, format="%d"),
-        "Back Order": st.column_config.NumberColumn("Back Order", width=None, disabled=True, format="%d"),
-        "Supersedes": st.column_config.TextColumn("Supersedes", width=None, disabled=True),
-        "Status": st.column_config.TextColumn("Status", width=None, disabled=True),
-        "No Record": st.column_config.CheckboxColumn("No Record", width=None, disabled=True),
-        "Group": st.column_config.TextColumn("Group", width=None, disabled=True),
+        "Select": st.column_config.CheckboxColumn("Select", default=False, width="small"),
+        "S.No": st.column_config.TextColumn("S.No", width="small", disabled=True),
+        "Part Number": st.column_config.TextColumn("Part Number", width="medium", disabled=True),
+        "Description": st.column_config.TextColumn("Description", width="large", disabled=True),
+        "Price": st.column_config.NumberColumn("Price", format="%.2f", width="small", disabled=True),
+        "Available_Qty": st.column_config.NumberColumn("Available Qty", width="small", disabled=True, format="%d"),
+        "Requested_Qty": st.column_config.NumberColumn("Required Qty", width="small", min_value=0, format="%d"),
+        "Allocated_Qty": st.column_config.NumberColumn("Allocated Qty", width="small", disabled=True, format="%d"),
+        "Back Order": st.column_config.NumberColumn("Back Order", width="small", disabled=True, format="%d"),
+        "Supersedes": st.column_config.TextColumn("Supersedes", width="medium", disabled=True),
+        "Status": st.column_config.TextColumn("Status", width="medium", disabled=True),
+        "No Record": st.column_config.CheckboxColumn("No Record", width="small", disabled=True),
+        "Group": st.column_config.TextColumn("Group", width="small", disabled=True),
         "id": None,
         "real_part_number": None,
         "Requested Input": None,
